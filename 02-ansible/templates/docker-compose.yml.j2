@@ -1,0 +1,27 @@
+services:
+  app1:
+    image: {{ docker_image }}
+    container_name: webapp-1
+    restart: unless-stopped
+    environment:
+      - AUTHOR={{ author_name }}
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  app2:
+    image: {{ docker_image }}
+    container_name: webapp-2
+    restart: unless-stopped
+    environment:
+      - AUTHOR={{ author_name }}
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  app3:
+    image: {{ docker_image }}
+    container_name: webapp-3
+    restart: unless-stopped
+    environment:
+      - AUTHOR={{ author_name }}
+    ports:
+      - "127.0.0.1:8083:8080"
