@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: itk-deployment
+  namespace: itk-namespace
+  labels:
+    app: itk-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: itk-app
+  template:
+    metadata:
+      labels:
+        app: itk-app
+    spec:
+      containers:
+        - name: web
+          image: petindv/test-task-itk:1.0.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: itk-configmap
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15

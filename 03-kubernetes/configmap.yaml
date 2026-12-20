@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: itk-configmap
+  namespace: itk-namespace
+data:
+  AUTHOR: "Pet1nDm1t"

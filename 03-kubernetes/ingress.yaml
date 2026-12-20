@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: itk-ingress
+  namespace: itk-namespace
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: itk.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: itk-service
+                port:
+                  number: 80
