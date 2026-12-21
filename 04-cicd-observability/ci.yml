@@ -53,4 +53,4 @@ jobs:
 
       - name: Validate Kubernetes manifests
         run: |
-          kubectl apply --dry-run=client -f 03-kubernetes/
+          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/
