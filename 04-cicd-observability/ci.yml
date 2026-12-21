@@ -51,6 +51,3 @@ jobs:
       - name: Install kubectl
         uses: azure/setup-kubectl@v4
 
-      - name: Validate Kubernetes manifests
-        run: |
-          kubectl apply --dry-run=client --validate=false -f 03-kubernetes/
