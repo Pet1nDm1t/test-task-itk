@@ -1,0 +1,28 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: itk-app-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: itk-app.rules
+      rules:
+        - alert: ItkAppTargetDown
+          expr: up{job="itk-service"} == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Приложение itk-app недоступно (Target Down)"
+            description: "Prometheus не может опросить под {{ $labels.pod }} в namespace {{ $labels.namespace }} более 1 минуты."
+
+        - alert: ItkAppReadinessFailed
+          expr: kube_pod_status_ready{namespace="itk-namespace", condition="false"} == 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Сбой Readiness-пробы у пода itk-app"
+            description: "Под {{ $labels.pod }} в namespace itk-namespace не готов принимать трафик более 2 минут."
