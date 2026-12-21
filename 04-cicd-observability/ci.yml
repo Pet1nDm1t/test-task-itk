@@ -48,6 +48,5 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/test-task-itk:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/test-task-itk:${{ steps.meta.outputs.sha_short }}
 
-      - name: Install kubectl
-        uses: azure/setup-kubectl@v4
+
 
